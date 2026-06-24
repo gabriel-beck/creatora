@@ -1,0 +1,233 @@
+@import "tailwindcss";
+
+/* Class-based dark mode (so we can toggle + screenshot both themes). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  CREATORA — "Studio Orbit" design system
+  Warm ink neutrals + a violet brand accent matching the logo's dominant hue.
+  Salmon (the logo's warm end, ~hue 22°) lives in chart-3 and decorative
+  gradients. Near-black primary actions; violet is the seasoning (focus,
+  highlights, locked-content, active states). Colors authored in OKLCH.
+*/
+:root {
+  --background: oklch(0.992 0.006 85);   /* warm paper */
+  --foreground: oklch(0.24 0.012 70);    /* warm ink */
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.24 0.012 70);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.24 0.012 70);
+
+  --muted: oklch(0.962 0.008 82);
+  --muted-foreground: oklch(0.53 0.015 70);
+
+  --secondary: oklch(0.955 0.01 80);
+  --secondary-foreground: oklch(0.27 0.012 70);
+
+  --accent: oklch(0.95 0.022 80);        /* subtle warm hover surface */
+  --accent-foreground: oklch(0.27 0.012 70);
+
+  --border: oklch(0.905 0.009 78);
+  --input: oklch(0.905 0.009 78);
+
+  /* Primary = high-contrast ink (the Vercel/Stripe move). */
+  --primary: oklch(0.26 0.012 70);
+  --primary-foreground: oklch(0.99 0.006 85);
+
+  /* Brand = violet — the logo's dominant hue. */
+  --brand: oklch(0.55 0.22 290);
+  --brand-foreground: oklch(0.99 0.004 85);
+  --brand-strong: oklch(0.44 0.23 288);  /* deep violet for text on light bg */
+
+  --ring: oklch(0.55 0.22 290);
+
+  --destructive: oklch(0.58 0.19 27);
+  --destructive-foreground: oklch(0.99 0.006 85);
+  --success: oklch(0.62 0.13 155);
+
+  /* Data-viz: violet + teal + salmon (logo warm end) + warm tan + dark. */
+  --chart-1: oklch(0.55 0.22 290);
+  --chart-2: oklch(0.68 0.1 195);
+  --chart-3: oklch(0.72 0.14 22);
+  --chart-4: oklch(0.7 0.07 60);
+  --chart-5: oklch(0.5 0.02 70);
+
+  --radius: 0.625rem; /* 10px base */
+}
+
+.dark {
+  --background: oklch(0.173 0.008 70);   /* warm charcoal, not pure black */
+  --foreground: oklch(0.95 0.008 85);
+
+  --card: oklch(0.207 0.009 70);
+  --card-foreground: oklch(0.95 0.008 85);
+  --popover: oklch(0.207 0.009 70);
+  --popover-foreground: oklch(0.95 0.008 85);
+
+  --muted: oklch(0.255 0.009 70);
+  --muted-foreground: oklch(0.71 0.013 78);
+
+  --secondary: oklch(0.262 0.01 70);
+  --secondary-foreground: oklch(0.95 0.008 85);
+
+  --accent: oklch(0.275 0.016 72);
+  --accent-foreground: oklch(0.95 0.008 85);
+
+  --border: oklch(0.99 0 0 / 9%);
+  --input: oklch(0.99 0 0 / 12%);
+
+  /* In dark, neutral actions go near-white; violet brand glows. */
+  --primary: oklch(0.95 0.008 85);
+  --primary-foreground: oklch(0.2 0.01 70);
+
+  --brand: oklch(0.68 0.20 290);
+  --brand-foreground: oklch(0.99 0.004 85);
+  --brand-strong: oklch(0.70 0.18 288);
+
+  --ring: oklch(0.68 0.20 290);
+
+  --destructive: oklch(0.64 0.19 27);
+  --destructive-foreground: oklch(0.99 0.006 85);
+  --success: oklch(0.7 0.13 158);
+
+  --chart-1: oklch(0.68 0.20 290);
+  --chart-2: oklch(0.72 0.1 195);
+  --chart-3: oklch(0.78 0.12 22);
+  --chart-4: oklch(0.75 0.08 60);
+  --chart-5: oklch(0.82 0.02 85);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-strong: var(--brand-strong);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --font-sans: var(--font-geist-sans);
+  --font-display: var(--font-fraunces);
+  --font-mono: var(--font-geist-mono);
+
+  /* Radii — 6 / 10 / 14 / 20px. The xl is the signature radius. */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 10px);
+
+  /* Motion. */
+  --ease-swift: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Warm, layered shadows (not the default cool gray box). */
+  --shadow-soft: 0 1px 2px oklch(0.3 0.03 60 / 0.06),
+    0 4px 12px oklch(0.3 0.03 60 / 0.06);
+  --shadow-lift: 0 2px 4px oklch(0.3 0.03 60 / 0.08),
+    0 12px 28px oklch(0.3 0.03 60 / 0.1);
+  --shadow-glow: 0 0 0 1px var(--brand), 0 8px 30px oklch(0.55 0.22 290 / 0.30);
+
+  --animate-shimmer: shimmer 1.6s infinite linear;
+
+  @keyframes shimmer {
+    from {
+      background-position: -200% 0;
+    }
+    to {
+      background-position: 200% 0;
+    }
+  }
+
+  @keyframes overlay-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes panel-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  /* Editorial display type uses Fraunces with optical sizing + soft axis. */
+  .font-display {
+    font-family: var(--font-display), Georgia, serif;
+    font-optical-sizing: auto;
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    background: oklch(0.55 0.22 290 / 0.22);
+  }
+}
+
+@layer utilities {
+  /* Subtle paper-grain for premium tactility on hero surfaces. */
+  .bg-grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  }
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      var(--muted) 25%,
+      color-mix(in oklch, var(--muted), var(--foreground) 6%) 37%,
+      var(--muted) 63%
+    );
+    background-size: 200% 100%;
+    animation: var(--animate-shimmer);
+  }
+  /* Locked-content fade used on post teasers. */
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent);
+    mask-image: linear-gradient(to bottom, #000 35%, transparent);
+  }
+  /* Modal entrance. */
+  .animate-overlay-in {
+    animation: overlay-in 0.18s ease-out;
+  }
+  .animate-panel-in {
+    animation: panel-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
